@@ -9,25 +9,34 @@ public class TeamCodeButPracticeThingyTHing extends OpMode {
 
     boolean initDone;
 
-
-
-
-
     @Override
     public void init() {
 
         telemetry.addData("Init", initDone);
         initDone = true;
 
+    }
 
+    double squareInputWithSign(double input) {
+        double output = input * input;
+
+        if (input < 0) {
+            output *= -1;
+        }
+        return output;
 
     }
 
-
     @Override
     public void loop() {
-
         telemetry.addData("Init", initDone);
+
+        double yAxis = gamepad1.left_stick_y;
+
+        telemetry.addData("Left Stick Normal", yAxis);
+
+        yAxis = squareInputWithSign(yAxis);
+        telemetry.addData("Left Stick Modified", yAxis);
 
     }
 
